@@ -23,8 +23,6 @@ npm run preview
 
 Update the profile, experience, education, and links in `src/data/portfolio.ts`. Each entry in `personalProjects` takes a `title`, a `description`, and an optional `url`. The first entry makes the Personal Projects section and its navigation link visible.
 
-The site uses an optimized portrait from `src/assets/axel-lopez.webp`.
-
 ## Deployment
 
 In Cloudflare **Workers & Pages**, choose **Create application** and import `lopezac/axellopez-dev` from GitHub. Select the Cloudflare account that owns `axellopez.dev` and use these Workers Builds settings.
