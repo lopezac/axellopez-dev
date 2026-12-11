@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/axel-lopez.webp';
+import { education, experience, personalProjects, profile } from '../data/portfolio';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const fullName = `${profile.givenNames} ${profile.surname}`;
+---
+
+<SiteLayout title={`${fullName} | ${profile.role}`} description={profile.summary}>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header shell" id="top">
+    <a class="wordmark" href="/">axellopez<span>.dev</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      {personalProjects.length > 0 && <a href="#projects">Projects</a>}
+    </nav>
+  </header>
+
+  <main class="shell" id="content" tabindex="-1">
+    <section class="hero" id="about" aria-labelledby="name">
+      <div class="hero-copy">
+        <p class="eyebrow">{profile.role}</p>
+        <h1 id="name">{profile.givenNames} <span>{profile.surname}</span></h1>
+        <p class="intro">{profile.summary}</p>
+        <ul class="profile-links" aria-label="Social profiles">
+          {profile.links.map(({ label, href }, index) => (
+            <li>
+              <a class:list={['button', { 'button-primary': index === 0 }]} href={href}>
+                {label} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="portrait">
+        <Image
+          src={portrait}
+          alt={`Portrait of ${fullName}`}
+          widths={[360, 540, 800]}
+          sizes="(max-width: 34rem) calc(100vw - 48px), 380px"
+          format="webp"
+          priority
+        />
+      </div>
+    </section>
+
+    <section class="profile-section" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <div class="profile-entry">
+        <div class="entry-heading">
+          <h3>{experience.company}</h3>
+          <p class="period"><time datetime={experience.startDate}>{experience.startLabel}</time> – Present</p>
+        </div>
+        <p class="entry-title">{experience.title}</p>
+        <p class="entry-description">{experience.summary}</p>
+        <ul class="technology-list" aria-label="Technologies">
+          {experience.technologies.map((technology) => <li>{technology}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="profile-section" id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <div class="profile-entry">
+        <div class="entry-heading">
+          <h3>{education.university}</h3>
+          <p class="period"><time datetime={education.startDate}>{education.startLabel}</time> – Present</p>
+        </div>
+        <p class="entry-title">{education.degree}</p>
+        <p class="entry-description">{education.faculty}</p>
+      </div>
+    </section>
+
+    {personalProjects.length > 0 && (
+      <section class="profile-section" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Personal Projects</h2>
+        <ul class="project-list">
+          {personalProjects.map(({ title, description, url }) => (
+            <li class="profile-entry">
+              <h3>{url ? <a href={url}>{title} <span aria-hidden="true">↗</span></a> : title}</h3>
+              <p class="entry-description">{description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </main>
+
+  <footer class="site-footer shell">
+    <span>{fullName}</span>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</SiteLayout>
