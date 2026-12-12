@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "build": "astro build",
+    "resume": "node scripts/resume.mjs",
+    "build": "npm run resume && astro build",
     "preview": "wrangler dev",
     "deploy": "npm run check && npm run build && wrangler deploy"
   },
@@ -20,6 +21,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@fontsource/instrument-sans": "^5.3.1",
+    "pdfkit": "^0.21.0",
     "typescript": "^6.0.3",
     "wrangler": "^4.173.1"
   }

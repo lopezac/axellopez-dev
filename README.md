@@ -21,7 +21,9 @@ npm run preview
 
 ## Editing content
 
-Update the profile, experience, education, and links in `src/data/portfolio.ts`. Each entry in `personalProjects` takes a `title`, a `description`, and an optional `url`. The first entry makes the Personal Projects section and its navigation link visible.
+Edit `src/data/portfolio.ts` to update the website and PDF together. Use `description` for the web version of each work example and `bullets` for the resume. Run `npm run resume` to refresh `public/resume.pdf` during development. The production build also regenerates it.
+
+Adding the first entry to `personalProjects` enables Projects and its navigation link. Each project needs a `title`, `description`, `technologies`, `repository` URL and a short `resumeSummary`. Add a `demo` URL when available. The PDF shows up to three projects in descending `resumePriority` order (default 0), using list order for ties. Keep the title, summary and technologies short enough to fit one line. Generation fails if a line or the page overflows.
 
 ## Deployment
 
